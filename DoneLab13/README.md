@@ -25,6 +25,62 @@
 
 *Проверьте работу методов.*
 
+### Ответ:
+
+```cpp
+#pragma once
+#include "box.hpp"
+#include <iostream>
+
+class extbox: public box {
+private:
+    double thickness;
+public:
+    extbox(double _length, double _width, double _height, double _thickness):
+        box(_length, _width, _height), thickness(_thickness) {
+    }
+    double volume();
+    void addr();
+    void print();
+};
+
+double extbox::volume() {
+    return (width - 2 * thickness) * (height - 2 * thickness) *
+           (length - 2 * thickness);
+}
+
+void extbox::addr() {
+    box::addr();
+    std::cout << "thickness " << &thickness << std::endl;
+}
+
+void extbox::print() {
+    box::print();
+    std::cout << "thickness " << thickness << std::endl;
+}
+```
+
+Конструктор box задает размеры, extbox добавляет толщину. Из каждого размера вычитаем две толщины. Поля доступны напрямую, потому что в box стоит protected.
+
+addr и print сначала вызывают методы box, затем добавляют толщину.
+
+```cpp
+#include <iostream>
+#include "box.hpp"
+#include "extbox.hpp"
+
+int main() {
+    extbox a(10, 8, 5, 1);
+    a.addr();
+    a.print();
+    std::cout << "Volume = " << a.volume() << std::endl;
+    return 0;
+}
+```
+
+Сначала выводятся адрес объекта и полей, затем размеры 10, 8, 5 и толщина 1. Внутренний объем: 8 * 6 * 3 = 144. Здесь толщина неотрицательная и меньше половины каждого размера.
+
+
 ### Задание 3 **(2)**
 
 *Создайте по два объекта классов* **box** и **extbox** *на стеке и в куче. Выведите адреса 
