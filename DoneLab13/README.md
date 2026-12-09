@@ -14,6 +14,62 @@
 
 *Проверьте работу методов.*
 
+### Ответ:
+
+```cpp
+#pragma once
+#include <iostream>
+
+class box {
+protected:
+    double length;
+    double width;
+    double height;
+public:
+    box(double _length, double _width, double _height):
+        length(_length), width(_width), height(_height) {
+    }
+    double volume();
+    double surface();
+    void addr();
+    void print();
+};
+
+double box::volume() {
+    return length * width * height;
+}
+
+double box::surface() {
+    return 2 * (length * width + length * height + width * height);
+}
+
+void box::addr() {
+    std::cout << "object " << this << " width " << &width
+              << " length " << &length << " height " << &height << std::endl;
+}
+
+void box::print() {
+    std::cout << "width " << width << " length " << length
+              << " height " << height << std::endl;
+}
+```
+
+protected открывает поля наследникам. #pragma once защищает от повторного включения.
+
+```cpp
+#include <iostream>
+#include "box.hpp"
+
+int main() {
+    box b(10, 6, 3);
+    std::cout << sizeof(b) << std::endl;
+    b.addr();
+    b.print();
+}
+```
+
+addr выводит адреса, print размеры, volume объем. this это адрес объекта. Размер 24 байта: три double по 8 байт.
+
 ### Задание 2 **(2)**
 
 *Запишите класс* **extbox**, *наследующий класс* **box**. *Добавьте в новый класс еще одно поле*
