@@ -10,6 +10,14 @@
 
 <img width="398" height="334" alt="image" src="https://github.com/user-attachments/assets/7a465afc-1bb5-4755-a9a5-b2ba0a750ee7" />
 
+№3 Число максимумов
+
+##### Задана последовательность целых чисел. Для каждого префикса последовательности от первого элемента до i-того вы должны найти максимум и количество элементов массива равных максимуму.
+
+<img width="418" height="434" alt="image" src="https://github.com/user-attachments/assets/41b631dd-f8ae-4dce-8743-b4cc0814e0d1" />
+
+
+
 
 
 
