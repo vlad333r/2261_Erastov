@@ -227,6 +227,23 @@ int main () {
 }
 ```
 
+### Ответ:
+
+```cpp
+template <typename T>
+auto range(const T &container) {
+    if (std::begin(container) == std::end(container)) {
+        throw std::invalid_argument("Empty container");
+    }
+    auto p = std::minmax_element(std::begin(container), std::end(container));
+    return *p.second - *p.first;
+}
+```
+
+minmax_element находит минимум и максимум. Возвращаем максимум минус минимум. Для пустого контейнера выдаем ошибку.
+
+Для vector, set и list результат одинаковый: 4 для int и 4.4 для double. Элементы должны поддерживать сравнение и вычитание.
+
 
 ### Задание 7 **(3)**
 
